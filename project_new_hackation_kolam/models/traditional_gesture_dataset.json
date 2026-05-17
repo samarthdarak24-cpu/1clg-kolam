@@ -1,0 +1,148 @@
+{
+  "orthogonal": {
+    "o1": {
+      "name": "O1",
+      "type": "Orthogonal Grid Stroke",
+      "description": "Standard horizontal or vertical connection segment around a grid anchor dot.",
+      "complexity": 2
+    },
+    "o2": {
+      "name": "O2",
+      "type": "Orthogonal Grid Stroke",
+      "description": "Standard horizontal or vertical connection segment around a grid anchor dot.",
+      "complexity": 2
+    },
+    "o3": {
+      "name": "O3",
+      "type": "Orthogonal Grid Stroke",
+      "description": "Standard horizontal or vertical connection segment around a grid anchor dot.",
+      "complexity": 2
+    },
+    "o4": {
+      "name": "O4",
+      "type": "Orthogonal Grid Stroke",
+      "description": "Standard horizontal or vertical connection segment around a grid anchor dot.",
+      "complexity": 2
+    }
+  },
+  "diagonal": {
+    "d1": {
+      "name": "D1",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    },
+    "d2Left": {
+      "name": "D2Left",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    },
+    "d2Right": {
+      "name": "D2Right",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    },
+    "d3Right": {
+      "name": "D3Right",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    },
+    "d3Left": {
+      "name": "D3Left",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    },
+    "d4Right": {
+      "name": "D4Right",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    },
+    "d4Left": {
+      "name": "D4Left",
+      "type": "Diagonal Grid Stroke",
+      "description": "45-degree angle stroke connecting grid dots diagonally, common in Sikku patterns.",
+      "complexity": 3
+    }
+  },
+  "special": {
+    "c1": {
+      "name": "C1",
+      "type": "Special Horn or Petal Curve",
+      "description": "Traditional boundary loop or horn stroke containing complex curves and symmetry anchors.",
+      "complexity": 5
+    },
+    "c2": {
+      "name": "C2",
+      "type": "Special Horn or Petal Curve",
+      "description": "Traditional boundary loop or horn stroke containing complex curves and symmetry anchors.",
+      "complexity": 5
+    }
+  },
+  "transitions": [
+    {
+      "function": "t1Left",
+      "name": "T1Left",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t1Right",
+      "name": "T1Right",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t2Left",
+      "name": "T2Left",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t2Right",
+      "name": "T2Right",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t3Left",
+      "name": "T3Left",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t3Right",
+      "name": "T3Right",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t4Left",
+      "name": "T4Left",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t4Right",
+      "name": "T4Right",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t1",
+      "name": "T1",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t2",
+      "name": "T2",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t3",
+      "name": "T3",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    },
+    {
+      "function": "t4",
+      "name": "T4",
+      "description": "Smooth curve transitioning from diagonal to orthogonal grids."
+    }
+  ]
+}

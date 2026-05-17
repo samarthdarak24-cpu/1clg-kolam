@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolam AI - Installation Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .step-card { transition: all 0.3s ease; }
+        .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-black text-purple-600 mb-4">🎨 Kolam AI Platform</h1>
+            <p class="text-xl text-gray-600">Complete MERN Stack Installation Guide</p>
+            <div class="mt-4 inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold">
+                ⚡ Quick Start - 3 Steps Only
+            </div>
+        </div>
+
+        <!-- Installation Steps -->
+        <div class="space-y-6">
+            
+            <!-- Step 1: Node.js -->
+            <div class="step-card bg-white rounded-2xl p-8 shadow-lg border-l-4 border-purple-500">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center text-xl font-bold">
+                        1
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-3">Install Node.js</h2>
+                        <p class="text-gray-600 mb-4">Node.js is required to run the backend server and install dependencies.</p>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                            <p class="font-semibold text-purple-800 mb-2">📥 Download & Install:</p>
+                            <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700">
+                                <li>Click the button below to download Node.js LTS</li>
+                                <li>Run the installer (node-v20.x.x-x64.msi)</li>
+                                <li>Click "Next" → "Next" → "Install"</li>
+                                <li>✅ Check "Automatically install necessary tools"</li>
+                                <li>Restart your computer after installation</li>
+                            </ol>
+                        </div>
+                        
+                        <a href="https://nodejs.org/" target="_blank" 
+                           class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105">
+                            📥 Download Node.js (LTS)
+                        </a>
+                        
+                        <div class="mt-4 p-3 bg-yellow-50 border-l-4 border-yellow-400 text-sm">
+                            <p class="font-semibold text-yellow-800">⚠️ Important:</p>
+                            <p class="text-yellow-700">After installing, restart your computer before proceeding to Step 2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: MongoDB -->
+            <div class="step-card bg-white rounded-2xl p-8 shadow-lg border-l-4 border-green-500">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center text-xl font-bold">
+                        2
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-3">Install MongoDB</h2>
+                        <p class="text-gray-600 mb-4">MongoDB is the database for storing pattern analysis data.</p>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg mb-4">
+                            <p class="font-semibold text-green-800 mb-2">📥 Download & Install:</p>
+                            <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700">
+                                <li>Click the button below to download MongoDB</li>
+                                <li>Run the installer (mongodb-windows-x86_64-x.x.x.msi)</li>
+                                <li>Choose "Complete" installation</li>
+                                <li>✅ Check "Install MongoDB as a Service"</li>
+                                <li>✅ Check "Install MongoDB Compass" (GUI tool)</li>
+                                <li>Click "Next" → "Install"</li>
+                            </ol>
+                        </div>
+                        
+                        <a href="https://www.mongodb.com/try/download/community" target="_blank" 
+                           class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105">
+                            📥 Download MongoDB Community
+                        </a>
+                        
+                        <div class="mt-4 p-3 bg-blue-50 border-l-4 border-blue-400 text-sm">
+                            <p class="font-semibold text-blue-800">💡 Tip:</p>
+                            <p class="text-blue-700">MongoDB will run automatically as a Windows service after installation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Install Dependencies -->
+            <div class="step-card bg-white rounded-2xl p-8 shadow-lg border-l-4 border-blue-500">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center text-xl font-bold">
+                        3
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-3">Install Project Dependencies</h2>
+                        <p class="text-gray-600 mb-4">After Node.js is installed, run these commands to set up the project.</p>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                            <p class="font-semibold text-blue-800 mb-3">💻 Open Command Prompt and run:</p>
+                            
+                            <div class="space-y-3">
+                                <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+                                    <p class="text-gray-400 mb-1"># Navigate to project folder</p>
+                                    <p>cd "C:\Users\darak\Downloads\project_new_hackation_kolam (2)\kolam-ai-mern"</p>
+                                </div>
+                                
+                                <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+                                    <p class="text-gray-400 mb-1"># Install backend dependencies</p>
+                                    <p>npm install</p>
+                                </div>
+                                
+                                <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+                                    <p class="text-gray-400 mb-1"># Create React frontend</p>
+                                    <p>npx create-react-app client</p>
+                                </div>
+                                
+                                <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+                                    <p class="text-gray-400 mb-1"># Install frontend dependencies</p>
+                                    <p>cd client</p>
+                                    <p>npm install react-router-dom axios tailwindcss</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-green-50 border-l-4 border-green-400 text-sm">
+                            <p class="font-semibold text-green-800">✅ After installation:</p>
+                            <p class="text-green-700">Run <code class="bg-green-200 px-2 py-1 rounded">npm run dev</code> to start both servers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Access Section -->
+        <div class="mt-12 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-8 text-white shadow-2xl">
+            <h3 class="text-2xl font-bold mb-4">🚀 Quick Access</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="index.html" class="bg-white/20 hover:bg-white/30 backdrop-blur p-4 rounded-lg transition-all">
+                    <p class="font-semibold">🎨 View UI Demo</p>
+                    <p class="text-sm text-white/80">See the professional interface</p>
+                </a>
+                <a href="INSTALL_ALL.md" class="bg-white/20 hover:bg-white/30 backdrop-blur p-4 rounded-lg transition-all">
+                    <p class="font-semibold">📖 Full Documentation</p>
+                    <p class="text-sm text-white/80">Complete setup guide</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Status Checker -->
+        <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">🔍 Check Installation Status</h3>
+            <div class="space-y-3">
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span class="font-semibold text-gray-700">Node.js</span>
+                    <span id="node-status" class="text-sm text-gray-500">Not checked</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span class="font-semibold text-gray-700">MongoDB</span>
+                    <span id="mongo-status" class="text-sm text-gray-500">Not checked</span>
+                </div>
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span class="font-semibold text-gray-700">Project Dependencies</span>
+                    <span id="deps-status" class="text-sm text-gray-500">Not checked</span>
+                </div>
+            </div>
+            <p class="text-sm text-gray-500 mt-4 text-center">
+                Open Command Prompt and run: <code class="bg-gray-200 px-2 py-1 rounded">node --version</code> to verify
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-12 text-center text-gray-600">
+            <p class="text-sm">Need help? Check <a href="INSTALL_ALL.md" class="text-purple-600 hover:underline">INSTALL_ALL.md</a> for troubleshooting</p>
+            <p class="text-xs mt-2">Kolam AI Platform v2.4 | MERN Stack</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.step-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
