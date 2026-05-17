@@ -65,6 +65,7 @@ const ColorPalette = () => {
           { id: 'extractor', label: 'Palette Swatches', icon: 'colorize' },
           { id: 'traditional', label: 'Pigment Powder Mixer', icon: 'biotech' },
           { id: 'contrast', label: 'Contrast Checker', icon: 'contrast' },
+          { id: 'traditional_symbolism', label: 'Cultural Symbolism', icon: 'auto_stories' },
         ].map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-3 font-bold text-sm transition-all border-b-2 outline-none ${
@@ -205,6 +206,45 @@ const ColorPalette = () => {
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
                 <span className="text-[10px] text-slate-500 uppercase block mb-1">Traditional Suggestion</span>
                 <span className="text-sm font-extrabold text-purple-600">Apply yellow turmeric borders</span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* CULTURAL PIGMENT SYMBOLISM TAB */}
+        {activeTab === 'traditional_symbolism' && (
+          <motion.div key="traditional_symbolism" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Traditional Pigments Curation</h2>
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl font-mono text-xs space-y-4">
+                <span className="font-bold text-purple-650 block border-b border-slate-200 pb-2">HERITAGE PIGMENTS MEANING</span>
+                {[
+                  { name: 'Terracotta Red (Kavi)', desc: 'Represents the fertile earth and basic life force. Historically painted around the white chalk boundaries as an auspicious frame to balance energy grids.' },
+                  { name: 'Rice Flour White (Arisi Mavu)', desc: 'The primary medium. Symbolizes purity, clarity, and life. Rice flour acts as an eco-friendly offering to feed birds, ants and small insects.' },
+                  { name: 'Turmeric Yellow (Manjal)', desc: 'Associated with wellness, intellect and standard cleansing rituals. Adds bright spiritual borders.' }
+                ].map((pigm, i) => (
+                  <div key={i} className="space-y-1">
+                    <span className="font-bold text-purple-600 block">{pigm.name}</span>
+                    <p className="text-[10px] text-slate-500 font-sans leading-normal">{pigm.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Environmental Telemetry</h2>
+              <div className="space-y-4 font-mono text-xs">
+                {[
+                  { label: 'Biodegradability Index', value: '100% Organic', desc: 'Rice powder and turmeric biodegrade completely in less than 2 hours under typical ambient tropical humidity.' },
+                  { label: 'Ecological Nutrient Value', value: 'Active', desc: 'Acts as highly caloric micro-nutrient source for local soil flora and fauna.' },
+                  { label: 'Non-Toxic Index', value: 'Zero Synthetic Heavy Metals', desc: 'Traditional kavi soil powders and rice pastes contain no harmful synthetic binder chemicals.' }
+                ].map((eco) => (
+                  <div key={eco.label} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
+                    <span className="font-bold text-slate-700 block mb-1">{eco.label}</span>
+                    <span className="text-purple-605 font-extrabold text-sm block mb-1">{eco.value}</span>
+                    <p className="text-[10px] text-slate-400 font-sans leading-normal">{eco.desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>

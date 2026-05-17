@@ -217,6 +217,7 @@ const StepByStep = () => {
           { id: 'play', label: 'Guided Player', icon: 'play_circle' },
           { id: 'sandbox', label: 'Sandbox Canvas', icon: 'brush' },
           { id: 'pdf', label: 'Printable PDF', icon: 'picture_as_pdf' },
+          { id: 'chalk_mix', label: 'Chalk Mixer Simulator', icon: 'biotech' },
         ].map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-3 font-bold text-sm transition-all border-b-2 outline-none ${
@@ -362,6 +363,63 @@ const StepByStep = () => {
               <span className="material-symbols-outlined text-sm">{isExporting ? 'sync' : 'download'}</span>
               {isExporting ? 'Generating PDF...' : 'Download Print Workbook'}
             </button>
+          </motion.div>
+        )}
+
+        {/* CHALK MIXER SIMULATOR TAB */}
+        {activeTab === 'chalk_mix' && (
+          <motion.div key="chalk_mix" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Powder Viscosity Simulator</h2>
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl font-mono text-xs space-y-4">
+                <span className="font-bold text-purple-650 block border-b border-slate-200 pb-2">CHALK PIGMENT DENSITY PROFILE</span>
+                <div className="space-y-3">
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <span>Water Infiltration Ratio</span>
+                      <span className="font-bold">40% Density</span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="h-full bg-purple-600 rounded-full" style={{ width: '40%' }} />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <span>Rice Powder Cohesion Factor</span>
+                      <span className="font-bold">85% Cohesive</span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="h-full bg-purple-600 rounded-full" style={{ width: '85%' }} />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <span>Ambient Humidity Influence</span>
+                      <span className="font-bold">60% Relative Humidity</span>
+                    </div>
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="h-full bg-purple-600 rounded-full" style={{ width: '60%' }} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Stroke Thickness Profile</h2>
+              <div className="space-y-4 font-mono text-xs">
+                {[
+                  { title: 'Fine Detailing Tip (2-4px)', desc: 'Optimized for Sikku micro curves and tight coordinate loops.' },
+                  { title: 'Standard Outline Stroke (5-8px)', desc: 'Perfect for main boundary lines and structural balance sweeps.' },
+                  { title: 'Thick Kavi Border Brush (9-12px)', desc: 'Designed for terracotta kavi framing and deep color swatches.' }
+                ].map((th, i) => (
+                  <div key={i} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
+                    <span className="font-bold text-slate-700 block mb-1">{th.title}</span>
+                    <p className="text-[10px] text-slate-400 font-sans leading-normal">{th.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

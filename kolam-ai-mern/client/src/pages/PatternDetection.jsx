@@ -118,6 +118,7 @@ const PatternDetection = () => {
           { id: 'detection', label: 'Detection Overlay', icon: 'center_focus_strong' },
           { id: 'classification', label: 'Classification', icon: 'category' },
           { id: 'contours', label: 'Contour Analysis', icon: 'gesture' },
+          { id: 'yolov8_model', label: 'YOLOv8 Network Layers', icon: 'layers' },
         ].map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-3 font-bold text-sm transition-all border-b-2 outline-none ${
@@ -260,6 +261,93 @@ const PatternDetection = () => {
                   </div>
                 </div>
               )}
+            </div>
+          </motion.div>
+        )}
+
+        {/* YOLOv8 MODEL LAYERS TAB */}
+        {activeTab === 'yolov8_model' && (
+          <motion.div key="yolov8_model" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">YOLOv8 CNN Architecture</h2>
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl font-mono text-xs space-y-3">
+                <div className="flex justify-between items-center bg-purple-500/10 p-2.5 rounded-xl border border-purple-500/20 text-purple-700">
+                  <span className="font-extrabold text-[10px] tracking-wider">NETWORK BACKBONE</span>
+                  <span className="font-black">CSPDarknet53</span>
+                </div>
+                <div className="space-y-2 text-[11px] text-slate-600">
+                  <div className="flex justify-between">
+                    <span>Input Resolution:</span>
+                    <span className="font-bold">640x640x3 RGB</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Inference Speedup:</span>
+                    <span className="font-bold text-green-600">Direct CUDA FP16</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Attention Modules:</span>
+                    <span className="font-bold">C2f + Self-Attention Layers</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Convolution Kernels:</span>
+                    <span className="font-bold text-purple-600">3x3 / 5x5 Inverted Residuals</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Confidence heat list */}
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Class Confidence Thresholds</span>
+                {[
+                  { name: 'Sikku Loops (Grid Tracing)', val: 98.6, col: 'bg-purple-500' },
+                  { name: 'Padi Line Symmetry', val: 96.2, col: 'bg-pink-500' },
+                  { name: 'Pulli Dot Intersects', val: 99.4, col: 'bg-teal-500' },
+                ].map((threshold) => (
+                  <div key={threshold.name} className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                    <span className="text-[10px] font-bold text-slate-600">{threshold.name}</span>
+                    <span className="text-xs font-black text-slate-700">{threshold.val}%</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Neural Layer Feature Maps</h2>
+              
+              <div className="space-y-4 font-mono text-xs">
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-bold text-slate-700">P3 Layer (Fine Texture Detection)</span>
+                    <span className="text-[9px] px-2 py-0.5 bg-green-100 text-green-700 font-bold rounded-full">ACTIVE</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400 font-sans mb-3">Extracts micro edge loops, dot markers, and sharp traditional junctions.</p>
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500" style={{ width: '90%' }} />
+                  </div>
+                </div>
+
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-bold text-slate-700">P4 Layer (Mid-Level Symmetry Alignments)</span>
+                    <span className="text-[9px] px-2 py-0.5 bg-green-100 text-green-700 font-bold rounded-full">ACTIVE</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400 font-sans mb-3">Solves rotational orientation coordinates and quadrant offsets.</p>
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500" style={{ width: '85%' }} />
+                  </div>
+                </div>
+
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="font-bold text-slate-700">P5 Layer (Global Motif Classification)</span>
+                    <span className="text-[9px] px-2 py-0.5 bg-green-100 text-green-700 font-bold rounded-full">ACTIVE</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400 font-sans mb-3">Determines cultural classification labels and overall grid formats.</p>
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500" style={{ width: '95%' }} />
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}

@@ -58,6 +58,7 @@ const DifficultyClassifier = () => {
           { id: 'meter', label: 'Difficulty Grading', icon: 'speed' },
           { id: 'config', label: 'Custom Grader', icon: 'tune' },
           { id: 'curve', label: 'Learning Curve Advice', icon: 'school' },
+          { id: 'recommendations', label: 'Practice Paths', icon: 'auto_stories' },
         ].map((tab) => (
           <button key={tab.id} onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-3 font-bold text-sm transition-all border-b-2 outline-none ${
@@ -188,6 +189,49 @@ const DifficultyClassifier = () => {
                   <p className="text-[10px] text-slate-500 leading-normal">{step.desc}</p>
                 </div>
               ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* CURATED CURRICULUM PATHS RECOMMENDATIONS TAB */}
+        {activeTab === 'recommendations' && (
+          <motion.div key="recommendations" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Socio-Cognitive Skill Tree</h2>
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl font-mono text-xs space-y-4">
+                <span className="font-bold text-purple-650 block border-b border-slate-200 pb-2">RECOMMENDED LEARNING TRACK</span>
+                {[
+                  { level: 'Level 1: Basic Pulli Dot Tracing', desc: 'Identify 3x3 and 5x5 grids, alignment points and simple border loops.', active: true },
+                  { level: 'Level 2: Concentric & Cyclic Traversal', desc: 'Understand Eulerian line loops, and trace paths around nodes.', active: true },
+                  { level: 'Level 3: Radial Reflection Geometry', desc: 'Mirror motifs along vertical/horizontal/diagonal coordinate planes.', active: false },
+                  { level: 'Level 4: Advanced Sikku & GNN Fractal Loops', desc: 'Scale complex procedural lattices using recursive axioms.', active: false }
+                ].map((track, i) => (
+                  <div key={i} className="flex gap-3 items-start">
+                    <span className={`w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 ${track.active ? 'bg-purple-600 animate-pulse' : 'bg-slate-350'}`} />
+                    <div className="flex-1">
+                      <span className={`font-bold block ${track.active ? 'text-purple-600' : 'text-slate-500'}`}>{track.level}</span>
+                      <span className="text-[10px] text-slate-400 font-sans">{track.desc}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 glass-card rounded-3xl p-6 shadow-xl space-y-6">
+              <h2 className="text-xl font-bold text-slate-800 font-display">Target Cognitive Load Assessment</h2>
+              <div className="space-y-4 font-mono text-xs">
+                {[
+                  { label: 'Spatial Visualization Index', value: 'High (82%)', desc: 'Requires strong mental rotation and reflection capabilities.' },
+                  { label: 'Fine Motor Coordination Load', value: 'Medium (54%)', desc: 'Standard fluid brush movements with moderate line density.' },
+                  { label: 'Mathematical Logic Score', value: 'Exceptional (90%)', desc: 'Directly maps to graph traversal, Eulerian cycles, and structural balance.' }
+                ].map((cog) => (
+                  <div key={cog.label} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
+                    <span className="font-bold text-slate-700 block mb-1">{cog.label}</span>
+                    <span className="text-purple-605 font-extrabold text-sm block mb-1">{cog.value}</span>
+                    <p className="text-[10px] text-slate-400 font-sans leading-normal">{cog.desc}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
