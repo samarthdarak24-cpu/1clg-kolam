@@ -1,10 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import useKolamStore from '../services/store';
 import UploadRequiredBanner from '../components/UploadRequiredBanner';
 
 const SymmetryDetection = () => {
   const { currentKolam } = useKolamStore();
+  const location = useLocation();
   
   // Tabs:
   // axes = Axes of Symmetry
@@ -12,6 +14,14 @@ const SymmetryDetection = () => {
   // score = Alignment Grader
   // deviations = Deviation Heatmap
   const [activeTab, setActiveTab] = useState('axes');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab');
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [location.search]);
 
   // Mirror Editor States
   const canvasRef = useRef(null);

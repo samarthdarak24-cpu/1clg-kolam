@@ -1,11 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import useKolamStore from '../services/store';
 import UploadRequiredBanner from '../components/UploadRequiredBanner';
 
 const DifficultyClassifier = () => {
   const { currentKolam } = useKolamStore();
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState('meter');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab');
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [location.search]);
 
   // Custom Grader States (sliders)
   const [customGrid, setCustomGrid] = useState(5);

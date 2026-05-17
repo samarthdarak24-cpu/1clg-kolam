@@ -1,11 +1,21 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import useKolamStore from '../services/store';
 import UploadRequiredBanner from '../components/UploadRequiredBanner';
 
 const PatternDetection = () => {
   const { currentKolam } = useKolamStore();
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState('detection');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab');
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [location.search]);
   const canvasRef = useRef(null);
   const [showDots, setShowDots] = useState(true);
   const [showBboxes, setShowBboxes] = useState(true);

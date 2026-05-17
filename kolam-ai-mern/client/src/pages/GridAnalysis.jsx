@@ -1,11 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import useKolamStore from '../services/store';
 import UploadRequiredBanner from '../components/UploadRequiredBanner';
 
 const GridAnalysis = () => {
   const { currentKolam } = useKolamStore();
+  const location = useLocation();
   const [activeTab, setActiveTab] = useState('detect');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get('tab');
+    if (tab) {
+      setActiveTab(tab);
+    }
+  }, [location.search]);
   
   // Interactive nodes configuration states
   const [disabledNodes, setDisabledNodes] = useState([]);
