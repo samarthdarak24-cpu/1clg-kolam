@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # MongoDB Database Service
+  mongodb:
+    image: mongo:latest
+    container_name: kolam_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - kolam_network
+    restart: always
+
+  # FastAPI AI Orchestrator Backend
+  backend-ai:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kolam_backend_ai
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - CUDA_VISIBLE_DEVICES="" # Force CPU mode in default docker; can map GPU device if needed
+    networks:
+      - kolam_network
+    restart: always
+    depends_on:
+      - mongodb
+
+  # Express MERN Backend Server
+  backend-mern:
+    image: node:18-alpine
+    container_name: kolam_backend_mern
+    working_dir: /app
+    volumes:
+      - ./kolam-ai-mern:/app
+      - /app/node_modules
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongodb:27017/kolam-ai
+      - NODE_ENV=development
+    command: sh -c "npm install && npm start"
+    networks:
+      - kolam_network
+    restart: always
+    depends_on:
+      - mongodb
+      - backend-ai
+
+  # React Client Dev Server
+  client:
+    image: node:18-alpine
+    container_name: kolam_client
+    working_dir: /app
+    volumes:
+      - ./kolam-ai-mern/client:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - WDS_SOCKET_PORT=0 # Avoid WebSockets hot reload socket crash in Docker
+    command: sh -c "npm install && npm start"
+    networks:
+      - kolam_network
+    restart: always
+    depends_on:
+      - backend-mern
+
+volumes:
+  mongo_data:
+
+networks:
+  kolam_network:
+    driver: bridge
