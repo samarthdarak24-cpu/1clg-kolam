@@ -233,34 +233,16 @@ export const useStore = create((set, get) => ({
       return
     }
 
-    try {
-      // Connect to local python server if active
-      const res = await fetch('http://localhost:5000/api/math-analysis', {
-        method: 'POST',
-        body: JSON.stringify({ image_url: targetUrl }),
-        headers: { 'Content-Type': 'application/json' }
-      })
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error || 'Server error')
-      
-      set({
-        analysisResults: json.data,
-        isAnalyzing: false,
-        offlineSandbox: false
-      })
-    } catch (err) {
-      console.warn("Backend server not running. Activating mathematical sandbox simulator...", err)
-      
-      // Simulate artificial delay for visual feedback
-      await new Promise(resolve => setTimeout(resolve, 1400))
-      
-      const mockResults = generateSimulatedAnalysis(targetName)
-      set({
-        analysisResults: mockResults,
-        isAnalyzing: false,
-        offlineSandbox: true
-      })
-    }
+    // Public deployment uses the bundled deterministic mathematical sandbox.
+    // The original desktop-only Python service is not part of this static demo.
+    await new Promise(resolve => setTimeout(resolve, 700))
+
+    const sandboxResults = generateSimulatedAnalysis(targetName)
+    set({
+      analysisResults: sandboxResults,
+      isAnalyzing: false,
+      offlineSandbox: true
+    })
   },
 
   resetWorkspace: () => {

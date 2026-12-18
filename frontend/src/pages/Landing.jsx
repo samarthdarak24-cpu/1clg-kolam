@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { ArrowRight, BookOpen, Layers, Star, Sliders, Eye, FileText, ChevronRight, Dna, GitBranch, Award, Compass, Binary } from 'lucide-react'
